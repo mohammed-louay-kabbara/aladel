@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Attendance</title>
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  margin-top: 100px;
+}
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+}
+</style>
+</head>
+<body>
+
+<h2>تسجيل الحضور</h2>
+
+<input type="text" id="name" placeholder="اكتب اسمك"><br><br>
+
+<button onclick="sendData('دخول')">تسجيل دخول</button>
+<button onclick="sendData('خروج')">تسجيل خروج</button>
+
+<script>
+function sendData(type) {
+  var name = document.getElementById("name").value;
+
+  fetch("https://script.google.com/macros/s/AKfycbw29U4ZR01XG3_OOKmqoWnoB4nJtTTOwXbnlId-jugx4vaK5DRKX0OxCudMlEeLx6Vw/exec", {
+    method: "POST",
+    body: JSON.stringify({
+      name: name,
+      type: type
+    })
+  })
+  .then(res => alert("تم التسجيل بنجاح"))
+  .catch(err => alert("حدث خطأ"));
+}
+</script>
+
+</body>
+</html>
